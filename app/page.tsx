@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, ShieldCheck, Truck, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -31,7 +32,9 @@ export default function Home() {
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button variant="gold" className="h-14 px-8 text-sm">Mulai Koleksi</Button>
-                <Button variant="outline" className="h-14 px-8 text-sm">Lihat Katalog</Button>
+                <Link href="/catalog">
+                  <Button variant="outline" className="h-14 px-8 text-sm">Lihat Katalog</Button>
+                </Link>
               </div>
             </div>
           </div>

@@ -77,3 +77,33 @@ body {
 .btn-gold:hover {
   opacity: 0.9;
 }
+
+.dark-surface {
+  background-color: #1A1A1A;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.premium-input {
+  background-color: #1A1A1A;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 12px 16px;
+  border-radius: var(--radius-default);
+  transition: all 0.2s;
+}
+
+.premium-input:focus {
+  border-color: var(--gold);
+  outline: none;
+  background-color: #252525;
+}
+
+.premium-label {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #858383;
+  margin-bottom: 8px;
+  display: block;
+}

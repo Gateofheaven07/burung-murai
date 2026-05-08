@@ -10,17 +10,26 @@ import {
   BarChart3, 
   Users, 
   Settings, 
+  Layers,
   Bell,
   LogOut,
-  Plus
+  Plus,
+  ShieldCheck,
+  FileText,
+  CreditCard
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 
 const sidebarLinks = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/inventory", label: "Inventory", icon: Bird },
+  { href: "/dashboard/inventory/categories", label: "Categories", icon: Layers },
   { href: "/dashboard/orders", label: "My Orders", icon: ShoppingBag },
+  { href: "/dashboard/orders/invoice", label: "Invoices", icon: FileText },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/dashboard/reports/sales", label: "Reports", icon: FileText },
+  { href: "/dashboard/payments", label: "Payments", icon: CreditCard },
+  { href: "/dashboard/orders/verification", label: "Verification", icon: ShieldCheck },
   { href: "/dashboard/users", label: "Users", icon: Users },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];

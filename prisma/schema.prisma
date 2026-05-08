@@ -11,8 +11,107 @@ datasource db {
 }
 
 model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+  birds     Bird[]   @relation("BreederBirds")
+}
+
+enum Role {
+  USER
+  ADMIN
+  BREEDER
+}
+
+model Category {
   id    String @id @default(cuid())
-  name  String?
-  email String @unique
-  role  String @default("USER")
+  name  String @unique
+  birds Bird[]
+}
+
+model Bird {
+  id          String   @id @default(cuid())
+  name        String
+  grade       String
+  price       Float
+  image       String
+  tailLength  Float?
+  age         Int?
+  songType    String?
+  status      BirdStatus @default(AVAILABLE)
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  breederId   String
+  breeder     User     @relation("BreederBirds", fields: [breederId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  orderItems  OrderItem[]
+}
+
+enum BirdStatus {
+  AVAILABLE
+  SOLD
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  date        DateTime    @default(now())
+  totalAmount Float
+  status      OrderStatus @default(WAITING_PAYMENT)
+  userId      String
+  user        User        @relation(fields: [userId], references: [id])
+  orderItems  OrderItem[]
+  payment     Payment?
+  invoice     Invoice?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+enum OrderStatus {
+  WAITING_PAYMENT
+  PROCESSING
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id])
+  birdId  String
+  bird    Bird   @relation(fields: [birdId], references: [id])
+  price   Float
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  orderId   String        @unique
+  order     Order         @relation(fields: [orderId], references: [id])
+  imageUrl  String
+  notes     String?
+  status    PaymentStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  orderId       String   @unique
+  order         Order    @relation(fields: [orderId], references: [id])
+  invoiceNumber String   @unique
+  date          DateTime @default(now())
+  amount        Float
+  createdAt     DateTime @default(now())
 }
